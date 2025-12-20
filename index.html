@@ -3,23 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Wetter Deutschland - Echte Echtzeit-Wettervorhersage für alle deutschen Städte. Präzise, zuverlässig und immer aktuell.">
-    <meta name="keywords" content="Wetter Deutschland, Wettervorhersage, Temperatur, Regen, Wind, lokales Wetter">
-    <meta name="author" content="Wetter Dashboard">
+    <meta name="description" content="Wetter Deutschland - Präzise Echtzeit-Wettervorhersage für alle deutschen Städte mit 7-Tage Prognose, stündlichen Updates und detaillierten Wetter-Daten.">
+    <meta name="keywords" content="Wetter Deutschland, Wettervorhersage, Temperatur, Regen, Wind, Wetter heute, Wetter morgen, Wetter Vorhersage, Lokalwetter">
+    <meta name="author" content="Weather Dashboard">
     <meta name="theme-color" content="#2c3e50">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="language" content="German">
+    <meta name="revisit-after" content="3 days">
 
     <!-- OG Tags für Social Media -->
-    <meta property="og:title" content="Wetter Deutschland - Professionelle Wettervorhersage">
-    <meta property="og:description" content="Aktuelle Wetterdaten für alle deutschen Städte in Echtzeit">
+    <meta property="og:title" content="Wetter Deutschland | Echtzeit Wettervorhersage">
+    <meta property="og:description" content="Aktuelle Wetterdaten mit 7-Tage Vorhersage für alle deutschen Städte - Temperatur, Wind, Niederschlag, UV-Index">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://wetter-dashboard.de">
-    <meta property="og:image" content="https://wetter-dashboard.de/og-image.jpg">
+    <meta property="og:url" content="https://weather.kaipfstr.de">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:site_name" content="WeatherDE">
+
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Wetter Deutschland | Echtzeit Wettervorhersage">
+    <meta name="twitter:description" content="Präzise Wetter-Vorhersagen für Deutschland">
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%232c3e50'/><path d='M50 20 Q60 30 60 45 Q60 60 50 70 Q40 60 40 45 Q40 30 50 20' fill='%23ecf0f1'/></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><circle cx='90' cy='90' r='85' fill='%232c3e50'/></svg>">
 
     <!-- Canonical Link -->
-    <link rel="canonical" href="https://wetter-dashboard.de">
+    <link rel="canonical" href="https://weather.kaipfstr.de">
+
+    <!-- Alternate Links -->
+    <link rel="alternate" hreflang="de-DE" href="https://weather.kaipfstr.de">
+    <link rel="alternate" hreflang="en-US" href="https://weather.kaipfstr.de?lang=en">
+
+    <!-- Preconnect für externe Ressourcen -->
+    <link rel="preconnect" href="https://geocoding-api.open-meteo.com" crossorigin>
+    <link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
+    <link rel="dns-prefetch" href="https://open-meteo.com">
 
     <title>Wetter Deutschland - Echtzeit Wettervorhersage für alle Städte</title>
     <link rel="stylesheet" href="style.css">
@@ -29,14 +48,36 @@
     {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        "name": "Wetter Deutschland",
-        "description": "Professionelle Wettervorhersage für Deutschland",
-        "url": "https://wetter-dashboard.de",
+        "name": "WeatherDE - Wettervorhersage Deutschland",
+        "description": "Präzise Echtzeit-Wettervorhersage für alle deutschen Städte mit detaillierten Wetter-Daten",
+        "url": "https://weather.kaipfstr.de",
+        "image": "https://weather.kaipfstr.de/weather-icon.svg",
         "applicationCategory": "WeatherApplication",
+        "inLanguage": "de-DE",
         "offers": {
             "@type": "Offer",
             "price": "0",
             "priceCurrency": "EUR"
+        },
+        "author": {
+            "@type": "Organization",
+            "name": "WeatherDE"
+        }
+    }
+    </script>
+
+    <!-- Organization Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "WeatherDE",
+        "url": "https://weather.kaipfstr.de",
+        "sameAs": ["https://github.com/yourusername/wetter-dashboard"],
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "Support",
+            "url": "https://weather.kaipfstr.de"
         }
     }
     </script>
@@ -44,10 +85,10 @@
 <body>
     <div class="stars-bg"></div>
 
-    <header class="header">
+    <header class="header" role="banner">
         <div class="container">
             <div class="logo">
-                <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
                     <circle cx="20" cy="12" r="8" fill="#ffb347"/>
                     <path d="M20 22 L25 35 L15 35 Z" fill="#4a90e2"/>
                     <circle cx="10" cy="32" r="2" fill="#e0e6ff"/>
@@ -55,11 +96,19 @@
                 </svg>
                 <h1>WeatherDE</h1>
             </div>
-            <nav class="nav">
+            <nav class="nav" role="navigation" aria-label="Hauptnavigation">
                 <a href="#" class="nav-link active">Dashboard</a>
                 <a href="#features" class="nav-link">Features</a>
                 <a href="#about" class="nav-link">Über uns</a>
             </nav>
+            <div class="header-controls">
+                <button id="theme-toggle" class="theme-btn" aria-label="Dunkles Thema aktivieren" title="Theme umschalten">
+                    🌙
+                </button>
+                <button id="lang-toggle" class="lang-btn" aria-label="Sprache wechseln" title="Sprache umschalten">
+                    🌐 EN
+                </button>
+            </div>
         </div>
     </header>
 
@@ -111,7 +160,12 @@
                         <div class="weather-description">
                             <p id="weather-desc" class="condition">--</p>
                             <p id="feels-like" class="feels-like">Fühlt sich wie: --°C</p>
+                            <p id="temp-minmax" class="temp-minmax">Min: --°C | Max: --°C</p>
                         </div>
+                    </div>
+
+                    <div class="weather-alerts" id="weather-alerts" style="display: none;">
+                        <p class="alert-text" id="alert-text"></p>
                     </div>
 
                     <div class="weather-grid">
@@ -124,6 +178,10 @@
                             <span id="wind-speed" class="value">-- km/h</span>
                         </div>
                         <div class="weather-card">
+                            <span class="label">Wind-Richtung</span>
+                            <span id="wind-direction" class="value">--</span>
+                        </div>
+                        <div class="weather-card">
                             <span class="label">Luftdruck</span>
                             <span id="pressure" class="value">-- hPa</span>
                         </div>
@@ -132,12 +190,24 @@
                             <span id="uv-index" class="value">--</span>
                         </div>
                         <div class="weather-card">
+                            <span class="label">Taupunkt</span>
+                            <span id="dew-point" class="value">--°C</span>
+                        </div>
+                        <div class="weather-card">
                             <span class="label">Sichtweite</span>
                             <span id="visibility" class="value">-- km</span>
                         </div>
                         <div class="weather-card">
                             <span class="label">Niederschlag</span>
                             <span id="precipitation" class="value">-- mm</span>
+                        </div>
+                        <div class="weather-card">
+                            <span class="label">Sonnenaufgang</span>
+                            <span id="sunrise" class="value">--:--</span>
+                        </div>
+                        <div class="weather-card">
+                            <span class="label">Sonnenuntergang</span>
+                            <span id="sunset" class="value">--:--</span>
                         </div>
                     </div>
 

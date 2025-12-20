@@ -111,6 +111,7 @@ body {
 .nav {
     display: flex;
     gap: 2rem;
+    align-items: center;
 }
 
 .nav-link {
@@ -141,6 +142,42 @@ body {
 .nav-link:hover::after,
 .nav-link.active::after {
     width: 100%;
+}
+
+.header-controls {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.theme-btn,
+.lang-btn {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 0.6rem 1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 45px;
+    min-height: 45px;
+}
+
+.theme-btn:hover,
+.lang-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+.theme-btn:active,
+.lang-btn:active {
+    transform: translateY(0);
 }
 
 @media (max-width: 768px) {
@@ -870,24 +907,129 @@ body {
     }
 }
 
-/* Dark Mode Support (optional) */
-@media (prefers-color-scheme: dark) {
-    body {
-        background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
-        color: #ecf0f1;
+/* Dark Mode Support */
+html[data-theme="dark"] {
+    --primary-color: #ecf0f1;
+    --dark-text: #ecf0f1;
+    --light-text: #bdc3c7;
+    --card-bg: #1e2835;
+    --light-bg: #2c3e50;
+}
+
+html[data-theme="dark"] body {
+    background: linear-gradient(180deg, #0f1620 0%, #1a2332 100%);
+    color: #ecf0f1;
+}
+
+html[data-theme="dark"] .detailed-weather,
+html[data-theme="dark"] .popular-cities,
+html[data-theme="dark"] .about {
+    background: #1e2835;
+    color: #ecf0f1;
+}
+
+html[data-theme="dark"] .weather-grid {
+    background: #2c3e50;
+}
+
+html[data-theme="dark"] .weather-card {
+    background: #253447;
+    border-color: #3c4d5c;
+}
+
+html[data-theme="dark"] .weather-card:hover {
+    background: #2c3e50;
+}
+
+html[data-theme="dark"] .forecast-card,
+html[data-theme="dark"] .hourly-card {
+    background: #253447;
+}
+
+html[data-theme="dark"] .forecast-card:hover,
+html[data-theme="dark"] .hourly-card:hover {
+    background: #2c3e50;
+}
+
+html[data-theme="dark"] .feature-card {
+    background: #1e2835;
+    border-color: #3c4d5c;
+}
+
+html[data-theme="dark"] .search-box input {
+    background: #2c3e50;
+    color: #ecf0f1;
+    border: 1px solid #3c4d5c;
+}
+
+html[data-theme="dark"] .search-box input::placeholder {
+    color: #7f8c8d;
+}
+
+html[data-theme="dark"] .city-btn {
+    background: #253447;
+    color: #ecf0f1;
+    border-color: #3c4d5c;
+}
+
+html[data-theme="dark"] .city-btn:hover {
+    border-color: var(--secondary-color);
+}
+
+/* Weather Alerts */
+.weather-alerts {
+    background: linear-gradient(135deg, #fff3cd 0%, #ffe5a1 100%);
+    border-left: 4px solid #ff9800;
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.alert-text {
+    color: #856404;
+    margin: 0;
+    font-weight: 500;
+}
+
+html[data-theme="dark"] .weather-alerts {
+    background: linear-gradient(135deg, #5c4a1f 0%, #7a6b32 100%);
+    border-left-color: #ff9800;
+}
+
+html[data-theme="dark"] .alert-text {
+    color: #ffb74d;
+}
+
+/* Temp MinMax */
+.temp-minmax {
+    font-size: 0.95rem;
+    color: var(--light-text);
+    margin-top: 0.5rem;
+}
+
+/* Responsive adjustments for dark mode buttons */
+@media (max-width: 768px) {
+    .header-controls {
+        gap: 0.5rem;
     }
 
-    .card-bg,
-    .detailed-weather,
-    .popular-cities,
-    .footer,
-    .about {
-        background: #0f3460;
-        color: #ecf0f1;
-    }
-
-    :root {
-        --dark-text: #ecf0f1;
-        --card-bg: #0f3460;
+    .theme-btn,
+    .lang-btn {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.9rem;
+        min-width: 40px;
+        min-height: 40px;
     }
 }
