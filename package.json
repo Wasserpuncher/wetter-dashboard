@@ -1,0 +1,33 @@
+{
+  "name": "wetter-dashboard",
+  "version": "1.0.0",
+  "description": "Professionelle Wettervorhersage-Webseite für Deutschland - SEO-optimiert, responsive, offline-ready",
+  "main": "index.html",
+  "scripts": {
+    "serve": "python -m http.server 8000",
+    "serve-node": "npx http-server",
+    "deploy": "netlify deploy --prod"
+  },
+  "keywords": [
+    "wetter",
+    "wettervorhersage",
+    "deutschland",
+    "weather",
+    "forecast",
+    "api",
+    "responsive",
+    "pwa",
+    "offline"
+  ],
+  "author": "WeatherDE Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/wetter-dashboard"
+  },
+  "devDependencies": {},
+  "dependencies": {},
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

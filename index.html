@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Wetter Deutschland - Echte Echtzeit-Wettervorhersage für alle deutschen Städte. Präzise, zuverlässig und immer aktuell.">
+    <meta name="keywords" content="Wetter Deutschland, Wettervorhersage, Temperatur, Regen, Wind, lokales Wetter">
+    <meta name="author" content="Wetter Dashboard">
+    <meta name="theme-color" content="#2c3e50">
+
+    <!-- OG Tags für Social Media -->
+    <meta property="og:title" content="Wetter Deutschland - Professionelle Wettervorhersage">
+    <meta property="og:description" content="Aktuelle Wetterdaten für alle deutschen Städte in Echtzeit">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://wetter-dashboard.de">
+    <meta property="og:image" content="https://wetter-dashboard.de/og-image.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%232c3e50'/><path d='M50 20 Q60 30 60 45 Q60 60 50 70 Q40 60 40 45 Q40 30 50 20' fill='%23ecf0f1'/></svg>">
+
+    <!-- Canonical Link -->
+    <link rel="canonical" href="https://wetter-dashboard.de">
+
+    <title>Wetter Deutschland - Echtzeit Wettervorhersage für alle Städte</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Structured Data (JSON-LD) für Google -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Wetter Deutschland",
+        "description": "Professionelle Wettervorhersage für Deutschland",
+        "url": "https://wetter-dashboard.de",
+        "applicationCategory": "WeatherApplication",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "EUR"
+        }
+    }
+    </script>
+</head>
+<body>
+    <div class="stars-bg"></div>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="12" r="8" fill="#ffb347"/>
+                    <path d="M20 22 L25 35 L15 35 Z" fill="#4a90e2"/>
+                    <circle cx="10" cy="32" r="2" fill="#e0e6ff"/>
+                    <circle cx="30" cy="33" r="2.5" fill="#e0e6ff"/>
+                </svg>
+                <h1>WeatherDE</h1>
+            </div>
+            <nav class="nav">
+                <a href="#" class="nav-link active">Dashboard</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#about" class="nav-link">Über uns</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h2 class="hero-title">Deutschlands präzisesteste Wettervorhersage</h2>
+                <p class="hero-subtitle">Echtzeit-Wetterdaten für alle Städte in Deutschland</p>
+                <div class="search-box">
+                    <input
+                        type="text"
+                        id="search-input"
+                        placeholder="Stadt eingeben (z.B. Berlin, München, Hamburg)..."
+                        aria-label="Stadt suchen"
+                    >
+                    <button id="search-btn" aria-label="Suchen">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <circle cx="8" cy="8" r="6" stroke="white" stroke-width="2"/>
+                            <line x1="12" y1="12" x2="18" y2="18" stroke="white" stroke-width="2"/>
+                        </svg>
+                    </button>
+                </div>
+                <button id="location-btn" class="location-btn" aria-label="Mein Standort">
+                    📍 Meinen Standort verwenden
+                </button>
+            </div>
+        </section>
+
+        <!-- Weather Display Section -->
+        <section class="weather-section">
+            <div class="container">
+                <div id="weather-container" class="weather-container">
+                    <div class="loading">Wetter wird geladen...</div>
+                </div>
+
+                <!-- Detailed Weather Card -->
+                <div id="detailed-weather" class="detailed-weather" style="display: none;">
+                    <div class="weather-header">
+                        <h2 id="city-name"></h2>
+                        <p id="weather-date" class="weather-date"></p>
+                    </div>
+
+                    <div class="weather-main">
+                        <div class="temperature-display">
+                            <span id="current-temp" class="temperature">--°C</span>
+                            <div id="weather-icon" class="weather-icon">☀️</div>
+                        </div>
+                        <div class="weather-description">
+                            <p id="weather-desc" class="condition">--</p>
+                            <p id="feels-like" class="feels-like">Fühlt sich wie: --°C</p>
+                        </div>
+                    </div>
+
+                    <div class="weather-grid">
+                        <div class="weather-card">
+                            <span class="label">Luftfeuchte</span>
+                            <span id="humidity" class="value">--%</span>
+                        </div>
+                        <div class="weather-card">
+                            <span class="label">Windgeschwindigkeit</span>
+                            <span id="wind-speed" class="value">-- km/h</span>
+                        </div>
+                        <div class="weather-card">
+                            <span class="label">Luftdruck</span>
+                            <span id="pressure" class="value">-- hPa</span>
+                        </div>
+                        <div class="weather-card">
+                            <span class="label">UV-Index</span>
+                            <span id="uv-index" class="value">--</span>
+                        </div>
+                        <div class="weather-card">
+                            <span class="label">Sichtweite</span>
+                            <span id="visibility" class="value">-- km</span>
+                        </div>
+                        <div class="weather-card">
+                            <span class="label">Niederschlag</span>
+                            <span id="precipitation" class="value">-- mm</span>
+                        </div>
+                    </div>
+
+                    <div class="forecast-section">
+                        <h3>7-Tage Vorhersage</h3>
+                        <div id="forecast" class="forecast-grid"></div>
+                    </div>
+
+                    <div class="hourly-section">
+                        <h3>Stündliche Vorhersage (nächste 24 Stunden)</h3>
+                        <div id="hourly" class="hourly-grid"></div>
+                    </div>
+                </div>
+
+                <!-- Popular Cities -->
+                <div id="popular-cities" class="popular-cities">
+                    <h3>Beliebte Städte in Deutschland</h3>
+                    <div class="cities-grid">
+                        <button class="city-btn" data-city="Berlin">Berlin</button>
+                        <button class="city-btn" data-city="München">München</button>
+                        <button class="city-btn" data-city="Hamburg">Hamburg</button>
+                        <button class="city-btn" data-city="Köln">Köln</button>
+                        <button class="city-btn" data-city="Frankfurt am Main">Frankfurt</button>
+                        <button class="city-btn" data-city="Dresden">Dresden</button>
+                        <button class="city-btn" data-city="Stuttgart">Stuttgart</button>
+                        <button class="city-btn" data-city="Düsseldorf">Düsseldorf</button>
+                        <button class="city-btn" data-city="Dortmund">Dortmund</button>
+                        <button class="city-btn" data-city="Leipzig">Leipzig</button>
+                        <button class="city-btn" data-city="Hannover">Hannover</button>
+                        <button class="city-btn" data-city="Nürnberg">Nürnberg</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features">
+            <div class="container">
+                <h2>Warum WeatherDE?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3>Hochpräzise Daten</h3>
+                        <p>Echtzeit-Wetterdaten von professionellen Meteorologie-Servern</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Blitzschnell</h3>
+                        <p>Optimiert für maximale Performance auf allen Geräten</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📱</div>
+                        <h3>Vollständig Responsive</h3>
+                        <p>Perfekt auf Handy, Tablet und Desktop</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔒</div>
+                        <h3>Datenschutz</h3>
+                        <p>Keine Tracking-Scripts, keine Datenverfolgung</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🌍</div>
+                        <h3>Alle deutschen Städte</h3>
+                        <p>Von großen Metropolen bis kleine Gemeinden</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>Detaillierte Vorhersage</h3>
+                        <p>7-Tage Prognose und stündliche Genauigkeit</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about">
+            <div class="container">
+                <h2>Über WeatherDE</h2>
+                <p>
+                    WeatherDE ist eine moderne Wettervorhersage-Webseite, die auf den präzisesten meteorologischen Daten basiert.
+                    Wir nutzen die neuesten Technologien, um dir jederzeit und überall das aktuelle Wetter für Deutschland anzeigen zu können.
+                </p>
+                <p>
+                    Alle Daten stammen von Open-Meteo, einem führenden Anbieter für offene Wetterdaten in Europa.
+                    Vollständige Transparenz und Datenschutz sind unsere Priorität.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 WeatherDE. Alle Rechte vorbehalten. | <a href="#">Datenschutz</a> | <a href="#">Impressum</a></p>
+            <p class="footer-note">Wetterdaten von <a href="https://open-meteo.com" target="_blank">Open-Meteo</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
