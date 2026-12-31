@@ -109,7 +109,6 @@ const weatherDescriptions = {
 
 let currentLanguage = localStorage.getItem('language') || 'de';
 let currentTheme = localStorage.getItem('theme') || 'light';
-let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
 let lastSearchedCity = localStorage.getItem('lastCity') || 'Berlin';
 
 // ============================================================
